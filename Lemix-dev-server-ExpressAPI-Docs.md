@@ -99,7 +99,18 @@
 }
 ```
 ## Mix Module(App)
-### 0x01.创建Mix Module
+### 0x01.上传Mix Module图标
+- 请求方式：POST
+- 接口地址：```/lemix/module/icon```
+- 接口说明：通过本接口可以上传Mix Module图标（如不传，则应用系统默认图标）
+- 请求参数：图标文件（file类型）
+- 响应结果：
+```
+{
+  "mm_identifier":"mm_identifier" // 上传成功返回临时mm_identifer作为创建Mix Module时的id，则实现module与图标关联
+}
+```
+### 0x02.创建Mix Module
 - 请求方式：POST
 - 接口地址：```/lemix/module```
 - 接口说明：通过本接口可以在一个命名空间下创建一个Mix Module
@@ -107,6 +118,7 @@
 ```
 {
   "ns_identifier":"ns_identifier", // 指定的命名空间id
+  "mm_identifier":"", // Mix Module id,取上传图标接口返回值时表示绑定对应图标，为空表示绑定系统默认图标
   "mm_name":"mm_name", // Mix Module名称
   "bundle_identifier":"bundle_identifier", // 插件id
   "mm_description":"mm_description" // Mix Module描述
@@ -118,7 +130,7 @@
   "message":"创建成功"
 }
 ```
-### 0x02.查询指定命名空间下Mix Module列表
+### 0x03.查询指定命名空间下Mix Module列表
 - 请求方式：GET
 - 接口地址：```/lemix/module```
 - 接口说明：通过本接口可以查询指定命名空间下的所有Mix Module
