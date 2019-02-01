@@ -24,20 +24,29 @@
 - 请求参数：
 ```
 {
-  "page":0, // 分页页码（从0开始，默认为0）
+  "current":1, // 当前页（默认为1）
   "size":10 // 每页显示数（默认为10）
 }
 ```
 - 响应结果：
 ```
-[
-  {
-    "ns_identifier":"ns_identifier", // 命名空间id
-    "ns_name":"ns_name", // 命名空间名称
-    "ns_description":"ns_description" // 命名空间描述
+{
+  "nameSpaceList":[
+     {
+       "ns_identifier":"ns_identifier", // 命名空间id
+       "ns_name":"ns_name", // 命名空间名称
+       "ns_description":"ns_description" // 命名空间描述
+     }
+     ...
+  ],
+  "common":{
+    "size":10, // 每页显示数
+    "current":1, // 当前页
+    "count":2, // 总页数
+    "total":20 // 数据总数
   }
-  ...
-]
+}
+
 ```
 ### 0x03.查询命名空间明细
 - 请求方式：GET
@@ -87,5 +96,59 @@
 ```
 {
   "message":"删除成功"
+}
+```
+## Mix Module(App)
+### 0x01.创建Mix Module
+- 请求方式：POST
+- 接口地址：```/lemix/module```
+- 接口说明：通过本接口可以在一个命名空间下创建一个Mix Module
+- 请求参数：
+```
+{
+  "ns_identifier":"ns_identifier", // 指定的命名空间id
+  "mm_name":"mm_name", // Mix Module名称
+  "bundle_identifier":"bundle_identifier", // 插件id
+  "mm_description":"mm_description" // Mix Module描述
+}
+```
+- 响应结果：
+```
+{
+  "message":"创建成功"
+}
+```
+### 0x02.查询指定命名空间下Mix Module列表
+- 请求方式：GET
+- 接口地址：```/lemix/module```
+- 接口说明：通过本接口可以查询指定命名空间下的所有Mix Module
+- 请求参数：
+```
+{
+  "current":1, // 当前页（默认为1）
+  "size":10 // 每页显示数（默认为10）
+}
+```
+- 响应结果：
+```
+{
+  "moduleList":[
+    {
+      "ns_identifier":"", // 所属命名空间id
+      "ns_name":"" // 所属命名空间名称
+      "mm_identifier":"" // Mix Module id
+      "mm_name":"" // Mix Module名称
+      "bundle_identifier":"" // 插件id
+      "mm_description":"" // Mix Module描述
+      "create_time":"" // 创建时间
+      "icon_path":"" // 图标路径
+    }
+  ],
+  "common":{
+    "size":10, // 每页显示数
+    "current":1, // 当前页
+    "count":2, // 总页数
+    "total":20 // 数据总数
+  }
 }
 ```
