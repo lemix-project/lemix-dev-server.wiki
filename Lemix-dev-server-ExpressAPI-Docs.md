@@ -352,3 +352,54 @@
   "message":"删除成功"
 }
 ```
+## 上传、下载
+### 0x01.版本信息上传
+- 请求方式：PUT
+- 接口地址：```/lemix/upload```
+- 接口说明：通过本接口可以上传版本数据，包括插件zip，Mix Module图标，配置信息
+- 请求参数：
+```
+{
+  "config":{
+    "identifier":"", // 插件id
+    "name":"", // Mix Module名称 
+    "author":"", // 作者
+    "entrance":"", // 项目入口
+    "package_time":"", // 打包时间
+    "description":"", // 版本描述
+    "version":"" // 版本号
+  },
+  "icon":"", // file类型或者Buffer类型（不需要更新图标时可以不传）
+  "package":"" // file类型或者Buffer类型
+}
+```
+- 响应结果：
+```
+{
+  "pkid":"", // 版本id
+  "icon_path":"" // 图标地址
+}
+```
+### 0x02.获取图标
+- 请求方式：GET
+- 接口地址：```/lemix/base/icon/{mm_identifier}```
+- 接口说明：通过本接口可以获取到Mix Module图标
+- 请求参数：Mix Module id直接拼接在url后面
+- 响应结果：指定图标的数据（Buffer类型）
+### 0x03.获取zip
+- 请求方式：GET
+- 接口地址：```/lemix/base/package/{pkid}```
+- 接口说明：通过本接口可以获取到Mix Module图标
+- 请求参数：版本id直接拼接在url后面
+- 响应结果：指定版本zip的数据（Buffer类型）
+### 0x04.获取临时下载路径
+- 请求方式：GET
+- 接口地址：```/lemix/getDownloadUrl```
+- 接口说明：通过本接口可以获取下载zip包的路径
+- 请求参数：
+```
+{
+  "pkid":"" // 版本id
+}
+```
+- 响应结果：下载路径（String）
