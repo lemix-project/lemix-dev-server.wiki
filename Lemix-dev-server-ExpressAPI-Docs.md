@@ -164,3 +164,64 @@
   }
 }
 ```
+### 0x04.查询Mix Module明细
+- 请求方式：GET
+- 接口地址：```/lemix/module/{mm_identifier}```
+- 接口说明：通过本接口可以查询指定Mix Module明细
+- 请求参数：
+```
+{
+  "mm_identifier":"mm_identifier" // Mix Module id
+}
+```
+- 响应结果：
+```
+{
+  "ns_identifier":"", // 所属命名空间id
+  "ns_name":"" // 所属命名空间名称
+  "mm_identifier":"" // Mix Module id
+  "mm_name":"" // Mix Module名称
+  "bundle_identifier":"" // 插件id
+  "mm_description":"" // Mix Module描述
+  "create_time":"" // 创建时间
+  "icon_path":"" // 图标路径 
+}
+```
+### 0x05.修改Mix Module信息
+- 请求方式：PUT
+- 接口地址：```/lemix/module```
+- 接口说明：通过本接口可以修改指定的Mix Module信息
+- 请求参数：
+```
+{
+  "mm_identifier":"mm_identifier", // Mix Module 主键（id）
+  "mm_name":"mm_name", // Mix Module 名称
+  "mm_description":"mm_description", // Mix Module 描述
+  "bundle_identifier":"bundle_identifier" // 插件id
+}
+```
+- 响应结果：
+```
+{
+  "message":"修改成功"
+}
+```
+### 0x06.删除Mix Module
+- 请求方式：DELETE
+- 接口地址：```/lemix/module```
+- 接口说明：通过本接口可以删除Mix Module（支持删除多条）
+- 请求参数：
+```
+[
+  {
+    "mm_identifier":"mm_identifier" // Mix Module id
+  }
+  ...
+]
+```
+- 响应结果：
+```
+{
+  "message":"删除成功"
+}
+```
