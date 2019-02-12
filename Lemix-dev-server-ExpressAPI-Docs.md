@@ -168,12 +168,7 @@
 - 请求方式：GET
 - 接口地址：```/lemix/module/{mm_identifier}```
 - 接口说明：通过本接口可以查询指定Mix Module明细
-- 请求参数：
-```
-{
-  "mm_identifier":"mm_identifier" // Mix Module id
-}
-```
+- 请求参数：mm_identifier直接拼接在url后面
 - 响应结果：
 ```
 {
