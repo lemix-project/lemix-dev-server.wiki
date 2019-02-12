@@ -24,8 +24,8 @@
 - 请求参数：
 ```
 {
-  "current":1, // 当前页（默认为1）
-  "size":10 // 每页显示数（默认为10）
+  "current":1, // 当前页（可不传，默认为1）
+  "size":10 // 每页显示数（可不传，默认为10）
 }
 ```
 - 响应结果：
@@ -137,8 +137,9 @@
 - 请求参数：
 ```
 {
-  "current":1, // 当前页（默认为1）
-  "size":10 // 每页显示数（默认为10）
+  "ns_identifier":"ns_identifier", // 指定的命名空间id
+  "current":1, // 当前页（可不传，默认为1）
+  "size":10 // 每页显示数（可不传，默认为10）
 }
 ```
 - 响应结果：
@@ -215,6 +216,137 @@
 ]
 ```
 - 响应结果：
+```
+{
+  "message":"删除成功"
+}
+```
+## Module Version
+### 0x01.新增Mix Module版本信息
+- 请求方式：POST
+- 接口地址：```/lemix/moduleVersion```
+- 接口说明：通过本接口可以为Mix Module新增版本信息
+- 请求参数：
+```
+{
+  "mm_identifier":"mm_identifier", // Mix Module id
+  "config":{ // 配置信息
+    "author":"author", // 作者
+    "entrance":"entrance", // 项目入口
+    "description":"description", // 版本描述
+    "package_time":"package_time", // 打包时间（时间戳）
+    "version":"version" // 版本号
+  }
+}
+```
+- 响应结果：
+```
+{
+  "message":"新增成功"
+}
+```
+### 0x02.查询指定Mix Module的版本信息列表
+- 请求方式：GET
+- 接口地址：```/lemix/moduleVersion```
+- 接口说明：通过本接口可以查询指定Mix Module的版本信息列表
+- 请求参数：
+```
+{
+  "mm_identifier":"mm_identifier", // Mix Module id
+  "current":1, // 当前页（可不传，默认为1）
+  "size":10 // 每页显示数（可不传，默认为10）
+}
+```
+- 响应结果：
+```
+{
+  "ext_list":[
+    {
+      "pkid":"", // 版本id
+      "identifier":"", // 插件id
+      "name":"", // Mix Module名称
+      "plugin_path":"", // 插件路径
+      "icon_path":"", // 图标路径
+      "package_time":"", // 打包时间（时间戳）
+      "downloadUrl":"", // zip包下载地址
+      "config":{ // 配置信息
+        "identifier":"", // 插件id
+        "name":"", // Mix Module（app）名称
+        "author":"", // 作者
+        "entrance":"", // 项目入口
+        "description":"", // 版本描述
+        "package_time":"", // 打包时间（时间戳）
+        "version":"" // 版本号
+      }
+    }
+    ...
+  ],
+  "common":{
+    "size": 10, // 每页显示数
+    "current": 1, // 当前页
+    "count": 1, // 总页数
+    "total": 1 // 数据总数
+  }
+}
+```
+### 0x03.查询Mix Module版本信息明细
+- 请求方式：GET
+- 接口地址：```/lemix/moduleVersion/{pkid}```
+- 接口说明：通过本接口可以查询Mix Module指定版本信息的明细
+- 请求参数：版本id直接拼接在url后面
+- 响应结果：
+```
+{
+  "ext_list":[
+    {
+      "pkid":"", // 版本id
+      "identifier":"", // 插件id
+      "name":"", // Mix Module名称
+      "plugin_path":"", // 插件路径
+      "icon_path":"", // 图标路径
+      "package_time":"", // 打包时间（时间戳）
+      "downloadUrl":"", // zip包下载地址
+      "config":{ // 配置信息
+        "identifier":"", // 插件id
+        "name":"", // Mix Module（app）名称
+        "author":"", // 作者
+        "entrance":"", // 项目入口
+        "description":"", // 版本描述
+        "package_time":"", // 打包时间（时间戳）
+        "version":"" // 版本号
+      }
+    }
+  ]
+}
+```
+### 0x04.修改Mix Module版本信息
+- 请求方式：PUT
+- 接口地址：```/lemix/moduleVersion```
+- 接口说明：通过本接口可以修改Mix Module的版本信息
+- 请求参数：
+```
+{
+  "pkid":"", // 版本id
+  "author":"", // 作者
+  "entrance":"", // 项目入口
+  "description":"", // 版本描述
+  "version":"" // 版本号
+}
+```
+### 0x05.删除Mix Module版本信息
+- 请求方式：DELETE
+- 接口地址：```/lemix/moduleVersion```
+- 接口描述：通过本接口可以删除Mix Module版本信息（支持删除多条）
+- 请求参数：
+```
+[
+  {
+    "pkid":"" // 版本id
+  }
+  ...
+]
+```
+响应结果：
 ```
 {
   "message":"删除成功"
