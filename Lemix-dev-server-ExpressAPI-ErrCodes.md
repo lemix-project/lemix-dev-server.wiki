@@ -1,0 +1,24 @@
+# Lemix-dev-server 错误码文档
+## Common
+### 0x01.服务器内部错误
+- code：```COMMON_SERVER_INTERNAL_ERROR```
+- message：服务器内部错误，请联系系统管理员
+- scene：当服务器中发生了某些异常或错误的时候，不希望把具体的错误信息暴露给客户端的时候，返回此错误码
+## Namespace
+### 0x01.命名空间已存在
+- code：```NAME_SPACE_IS_EXIST```
+- message：命名空间已存在
+- scene：创建命名空间时，要创建的命名空间已存在，返回此错误码和信息
+### 0x02.命名空间不存在
+- code：```NAME_SPACE_IS_UNDEFINED```
+- message：错误的命名空间
+- scene：修改或删除命名空间时，要操作的命名空间不存在，返回此错误码和信息
+### 0x03.命名空间被占用
+- code：```NAME_SPACE_HAS_MODULES```
+- message：命名空间下包含Mix Module，无法删除
+- scene：删除命名空间时，命名空间下包含Mix Module，返回此错误码和信息
+## Mix Module
+### 0x01.Mix Module已存在
+- code：```MIX_MODULE_IS_EXIST```
+- message：Mix Module已存在
+- scene：创建Mix Module时，要创建的Mix Module已存在
