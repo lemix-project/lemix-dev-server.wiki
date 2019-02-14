@@ -7,7 +7,7 @@
 - 请求参数：
 ```
 {
-  "ns_name":"name_space", // 命名空间名称
+  "ns_name":"name_space", // 命名空间名称(必填且不为空)
   "ns_description":"name_space description" // 命名空间描述
 }
 ```
@@ -68,8 +68,8 @@
 - 请求参数：
 ```
 {
-  "ns_identifier":"ns_identifier", // 命名空间id
-  "ns_name":"ns_name", // 命名空间名称
+  "ns_identifier":"ns_identifier", // 命名空间id（必填）
+  "ns_name":"ns_name", // 命名空间名称（必填且不为空）
   "ns_description":"ns_description" // 命名空间描述 
 }
 ```
@@ -117,10 +117,10 @@
 - 请求参数：
 ```
 {
-  "ns_identifier":"ns_identifier", // 指定的命名空间id
+  "ns_identifier":"ns_identifier", // 指定的命名空间id（必填）
   "mm_identifier":"", // Mix Module id,取上传图标接口返回值时表示绑定对应图标，为空表示绑定系统默认图标
-  "mm_name":"mm_name", // Mix Module名称
-  "bundle_identifier":"bundle_identifier", // 插件id
+  "mm_name":"mm_name", // Mix Module名称（必填且不为空）
+  "bundle_identifier":"bundle_identifier", // 插件id（必填切不为空）
   "mm_description":"mm_description" // Mix Module描述
 }
 ```
