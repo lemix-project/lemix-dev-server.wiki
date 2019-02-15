@@ -4,6 +4,10 @@
 - code：```COMMON_SERVER_INTERNAL_ERROR```
 - message：服务器内部错误，请联系系统管理员
 - scene：当服务器中发生了某些异常或错误的时候，不希望把具体的错误信息暴露给客户端的时候，返回此错误码和信息
+### 0x02.参数不合法
+- code：```ER_BAD_PARAMS```
+- message：参数不合法，请确认传参
+- scene：当参数缺失，或者类型不对的时候，返回此错误码和信息
 ## Namespace
 ### 0x01.命名空间已存在
 - code：```NAME_SPACE_IS_EXIST```
